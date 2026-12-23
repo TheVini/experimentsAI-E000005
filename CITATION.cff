@@ -6,11 +6,18 @@ authors:
   - family-names: "Gomes de Barros"
     given-names: "Vinicius"
     orcid: "https://orcid.org/0009-0008-5124-9603"
+doi: "10.5281/zenodo.25572957"
 version: "1.0.0"
 date-released: "2026-12-19"
 license: CC-BY-4.0
 repository-code: "https://github.com/TheVini/experimentsAI-E000005"
-doi: "10.5281/zenodo.25572957"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/datasets/Vigomba/experimentsAI-E000005"
+    description: "Hugging Face dataset with the raw results of this experiment"
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
 abstract: "Claims that Muon and Lion beat AdamW often rest on lightly tuned baselines. We compare all three on a 0.84M-parameter character-level transformer (Tiny Shakespeare) at equal step count and equal tuning budget (12 random-search trials, 3 hyperparameters each), with 10 seeds and pre-registered Welch/Holm/TOST tests. Muon lowers test loss by 0.094 nats/char (95% CI 0.037 to 0.151; 1.584 vs 1.678) and is far more stable across seeds (std 0.011 vs 0.079), at 2.8× the compute time per run in our implementation. Lion is not better than AdamW (+0.062, inconclusive). Cutting Muon to one Newton-Schulz step loses most of the gain. The result is a small-scale, equal-step finding; wall-clock-matched and larger-scale comparisons reportedly reduce or remove Muon's edge [1, 2]."
 keywords:
   - "Muon optimizer"
