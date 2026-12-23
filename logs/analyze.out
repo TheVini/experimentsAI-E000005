@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<lab>/experiments/E005-muon-adamw-lion/scripts/analyze.py", line 99, in <module>
+    main()
+  File "<lab>/experiments/E005-muon-adamw-lion/scripts/analyze.py", line 54, in main
+    h = stats.t.natsf(0.975, n - 1) * x.std(ddof=1) / np.sqrt(n)
+        ^^^^^^^^^^^^^
+AttributeError: 't_gen' object has no attribute 'natsf'

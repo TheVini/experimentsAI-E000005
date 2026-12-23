@@ -1,0 +1,22 @@
+{
+  "title": "E000005: Muon vs AdamW vs Lion on a small character-level transformer",
+  "upload_type": "dataset",
+  "description": "Claims that Muon and Lion beat AdamW often rest on lightly tuned baselines. We compare all three on a 0.84M-parameter character-level transformer (Tiny Shakespeare) at equal step count and equal tuning budget (12 random-search trials, 3 hyperparameters each), with 10 seeds and pre-registered Welch/Holm/TOST tests. Muon lowers test loss by 0.094 nats/char (95% CI 0.037 to 0.151; 1.584 vs 1.678) and is far more stable across seeds (std 0.011 vs 0.079), at 2.8× the compute time per run in our implementation. Lion is not better than AdamW (+0.062, inconclusive). Cutting Muon to one Newton-Schulz step loses most of the gain. The result is a small-scale, equal-step finding; wall-clock-matched and larger-scale comparisons reportedly reduce or remove Muon's edge [1, 2]. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "Muon optimizer",
+    "Lion optimizer",
+    "AdamW",
+    "small transformer",
+    "negative results",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-19"
+}

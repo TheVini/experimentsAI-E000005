@@ -1,0 +1,138 @@
+id: E000005
+title: Muon vs AdamW vs Lion on a small character-level transformer
+slug: muon-adamw-lion
+status: concluded
+derived_from: null
+techniques:
+- Muon optimizer
+- Lion optimizer
+- AdamW
+- small transformer
+references:
+- title: Wen et al. Fantastic Pretraining Optimizers and Where to Find Them (arXiv:2509.02046)
+  url: https://arxiv.org/abs/2509.02046
+  reason: tuned-baseline optimizer benchmark
+- title: When Does Muon Actually Win? A Paired Data-, Time-, and Tuning-Budget Benchmark (NeurIPS 2026)
+  url: ''
+  reason: small-LM Muon vs AdamW benchmark; abstract-level
+- title: Chen et al. Symbolic Discovery of Optimization Algorithms (Lion, arXiv:2302.06675)
+  url: https://arxiv.org/abs/2302.06675
+  reason: Lion
+- title: Benchmarking Optimizers for LLM Pretraining (arXiv:2509.01440)
+  url: https://arxiv.org/abs/2509.01440
+  reason: optimizer benchmark
+- title: 'Muon: Training and Trade-offs (arXiv:2509.24406)'
+  url: https://arxiv.org/abs/2509.24406
+  reason: Muon analysis
+- title: Navigating the LLM Valley (arXiv:2605.09176; title unverified)
+  url: https://arxiv.org/abs/2605.09176
+  reason: Muon-related analysis
+- title: Karpathy. char-rnn, Tiny Shakespeare
+  url: https://github.com/karpathy/char-rnn
+  reason: dataset
+pros:
+- 'Muon: -0.094 nats/char vs AdamW at equal steps, 7x lower seed std'
+- Muon variance far lower
+cons:
+- Muon 2.8x slower per run (unfused)
+- Lion not better than AdamW and unstable
+- Tiny scale, equal steps not equal wall-clock
+potential_benefits: Cheap small-scale check of optimizer claims; evidence that Lion needs careful tuning
+fields:
+- language model training
+- optimization
+conclusion: Muon beats tuned AdamW by 0.094 nats/char at equal steps (0.84M GPT); Lion inconclusive
+concluded_on: '2026-12-19'
+hypothesis:
+  h1: Mean test loss of Muon and of Lion differs from AdamW by >= 0.02 nats/char (two-sided).
+  h0: '|difference| >= 0.02 nats rejected only if TOST (alpha 0.05, margin 0.02 nats) shows equivalence.'
+  preregistered_on: 2026-12-19
+findings:
+- id: F-013
+  kind: positive
+  statement: 'Muon vs AdamW, 0.84M-parameter char-level GPT, equal steps and tuning budget: Δ test loss = −0.094 nats/char
+    (95% CI [−0.151, −0.037], n = 10 seeds per arm, d = −1.67, Holm p = 0.013); 2.8x slower per run.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-014
+  kind: 'null'
+  statement: 'Lion vs AdamW: Δ = +0.062 nats/char (95% CI [−0.032, +0.156], d = +0.63, Holm p = 0.36, TOST ±0.02 p = 0.82):
+    inconclusive; 6 of 12 Lion tuning trials unstable.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-015
+  kind: 'null'
+  statement: 'Muon with 1 Newton-Schulz step vs AdamW: Δ = −0.032 nats/char (95% CI [−0.089, +0.024], Holm p = 0.36): inconclusive;
+    most of Muon''s gain needs the 5-step orthogonalization.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-19'
+    N: 1.0
+    E: 3.5
+    R: 2.5
+    trl: 3
+    A: 2
+    C: 5
+    justification:
+      N: Muon/AdamW/Lion benchmarks with tuning exist; small-scale pre-registered replication. 3 web queries, abstract-level.
+      E: 10 seeds, Holm-significant Muon effect (d -1.67); tiny scale, equal steps only, outlier seed in baseline, tuned lrs
+        near range edge.
+      R: Code, uv.lock, public dataset by script, logs; not run from a fresh clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept.'
+      A: Weakly informative for practitioners at this scale.
+      C: Optimizer choice for LM training, Muon especially, is a very hot topic.
+    search_queries:
+    - Muon optimizer vs AdamW small transformer language model comparison tuned baselines
+    - Lion optimizer symbolic discovery evolved sign momentum vs AdamW tuning
+    - Fantastic pretraining optimizers and where to find them benchmark hyperparameter tuning
+  last_commit:
+    date: '2026-12-22'
+    N: 1.0
+    E: 4.0
+    R: 3.0
+    trl: 3
+    A: 2
+    C: 4.0
+    justification:
+      N: Muon/AdamW/Lion benchmarks with tuning exist; small-scale pre-registered replication. 3 web queries, abstract-level.
+      E: 'Rescored 2026-12-22: E re-applied from the rubric (equivalence shown scores 3; 10 seeds with d >= 1.2 and p < 0.001
+        on one data set scores 4). Value at conclusion was 3.5 (10 seeds, Holm-significant Muon effect (d -1.67); tiny scale,
+        equal steps only, outlier seed in baseline, tuned lrs near range edge.)'
+      R: 'Rescored 2026-12-22: R = 3.0, the rubric anchor (one-command reproduction with pinned environment); earlier R values
+        of 2.5 or 3.5 were not distinguished by evidence. Value at conclusion was 2.5 (Code, uv.lock, public dataset by script,
+        logs; not run from a fresh clone, not bit-deterministic.)'
+      T: 'TRL 3: experimental proof of concept.'
+      A: Weakly informative for practitioners at this scale.
+      C: 'Rescored 2026-12-22: C made consistent across Muon experiments (4.0). Value at conclusion was 5 (Optimizer choice
+        for LM training, Muon especially, is a very hot topic.)'
+    search_queries:
+    - Muon optimizer vs AdamW small transformer language model comparison tuned baselines
+    - Lion optimizer symbolic discovery evolved sign momentum vs AdamW tuning
+    - Fantastic pretraining optimizers and where to find them benchmark hyperparameter tuning
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Muon optimizer
+- Lion optimizer
+- AdamW
+- small transformer
+- negative results
+- reproducibility
+abstract: Claims that Muon and Lion beat AdamW often rest on lightly tuned baselines. We compare all three on a 0.84M-parameter
+  character-level transformer (Tiny Shakespeare) at equal step count and equal tuning budget (12 random-search trials, 3 hyperparameters
+  each), with 10 seeds and pre-registered Welch/Holm/TOST tests. Muon lowers test loss by 0.094 nats/char (95% CI 0.037 to
+  0.151; 1.584 vs 1.678) and is far more stable across seeds (std 0.011 vs 0.079), at 2.8× the compute time per run in our
+  implementation. Lion is not better than AdamW (+0.062, inconclusive). Cutting Muon to one Newton-Schulz step loses most
+  of the gain. The result is a small-scale, equal-step finding; wall-clock-matched and larger-scale comparisons reportedly
+  reduce or remove Muon's edge [1, 2].

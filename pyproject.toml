@@ -1,0 +1,16 @@
+[project]
+name = "e005-muon-adamw-lion"
+version = "0.1.0"
+description = "ExperimentsAI E000005: Muon vs AdamW vs Lion on a small transformer (Tiny Shakespeare)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false
